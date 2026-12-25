@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open 48V Electric Farm &amp; Permaculture Cart Kit | Slope &amp; Payload Simulator</title>
+    <meta
+      name="description"
+      content="Free MIT open-source 48V electric wheelbarrow & farm hauling cart plans sharing the same swappable battery, VESC, and ESP32/Pico 2 brain as Open E-Bike Kit—with slope/payload simulator, illustrated safety posters, and printable Shopkeeper Cards."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://open-electric-farm-cart-kit.yamesai.workers.dev/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Open 48V Electric Farm Cart Slope & Payload Simulator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://open-electric-farm-cart-kit.yamesai.workers.dev/"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand">
+          🚜 Open 48V Electric Farm Cart Kit
+          <span class="brand-badge">MIT Open Plans · Shared E-Bike Battery</span>
+        </a>
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#simulator">Slope Simulator</a>
+          <a href="#beginner-guide">Posters &amp; Shop Cards</a>
+          <a href="https://open-alternative-energy.yamesai.workers.dev/#flasher" target="_blank" rel="noopener">⚡ 1-Click Flasher ↗</a>
+          <a href="https://open-alternative-energy.yamesai.workers.dev/" target="_blank" rel="noopener">All Kits Hub ↗</a>
+          <button type="button" id="btn-theme" class="btn-mini">🌓 Theme</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="wrap">
+      <section class="card hero">
+        <h1>Open 48&nbsp;V Electric Farm &amp; Permaculture Hauling Cart</h1>
+        <p>
+          Electrify a standard steel wheelbarrow or two-wheel harvest cart using the <strong>exact same swappable 48&nbsp;V sealed battery, VESC controller, and $5 ESP32/Pico 2 brain</strong> as our Open E-Bike Kit—with a hold-to-run <strong>dead-man’s squeeze lever</strong>, <strong>6&nbsp;km/h walking speed cap</strong>, and <strong>active hill-hold braking</strong>.
+        </p>
+        <div class="safety-note" role="note">
+          <strong>⚠️ Safety Notice (Not Certified):</strong> Free MIT open-source plans only. Always bolt <strong>6–8 mm steel torque arms</strong> on both sides of the hub axle, never tape down the dead-man safety lever, engage a physical parking brake when parked on slopes, and read <code>SAFETY.md</code> before building.
+        </div>
+      </section>
+
+      <section id="simulator" class="card" aria-labelledby="sim-heading">
+        <h2 id="sim-heading" style="margin-top:0;">Hill Slope, Payload &amp; Wheel Torque Simulator</h2>
+        <div class="preset-row" role="group" aria-label="Hauling presets">
+          <button type="button" class="btn" data-preset="compost_hill" aria-pressed="true">🌿 120 kg Compost (12% Dirt)</button>
+          <button type="button" class="btn" data-preset="muddy_orchard" aria-pressed="false">🌧️ 150 kg Muddy Orchard (15%)</button>
+          <button type="button" class="btn" data-preset="flat_market" aria-pressed="false">🥕 100 kg Market Crates (Flat)</button>
+          <button type="button" class="btn" data-preset="deadman_release" aria-pressed="false">🛑 Safety: Dead-Man Released (18%)</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="controls">
+            <label class="deadman-toggle">
+              <input id="in-deadman" type="checkbox" checked />
+              <span>✋ Dead-Man’s Squeeze Lever Held (Uncheck = Instant Stop &amp; Hill-Hold)</span>
+            </label>
+            <div class="ctrl-group">
+              <div class="ctrl-head"><label for="in-payload">Cargo Payload (Compost / Crates)</label><output id="out-payload">120 kg</output></div>
+              <input id="in-payload" type="range" min="0" max="200" step="10" value="120" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-head"><label for="in-slope">Hill Slope Grade</label><output id="out-slope">12%</output></div>
+              <input id="in-slope" type="range" min="0" max="24" step="1" value="12" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-head"><label for="in-speed">Walking Speed (Capped ≤ 6 km/h)</label><output id="out-speed">4.5 km/h</output></div>
+              <input id="in-speed" type="range" min="2.0" max="6.0" step="0.5" value="4.5" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-head"><label for="in-batt">Swappable 48 V Battery</label><output id="out-batt">12 Ah</output></div>
+              <input id="in-batt" type="range" min="10" max="20" step="1" value="12" />
+            </div>
+            <div class="ctrl-group">
+              <label for="in-surface" style="font-size:0.84rem; font-weight:600;">Ground Surface</label>
+              <select id="in-surface">
+                <option value="paved">Concrete / Barn Floor</option>
+                <option value="gravel" selected>Packed Dirt / Gravel Path</option>
+                <option value="mud">Wet Mud / Soft Mulch</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label for="in-wheel" style="font-size:0.84rem; font-weight:600;">Drive Wheel Diameter (Smaller = More Torque!)</label>
+              <select id="in-wheel">
+                <option value="16" selected>16 in Utility Hub (Best Hill Torque)</option>
+                <option value="20">20 in Fat Cargo Hub</option>
+                <option value="26">26 in Standard Bike Wheel (Lower Torque)</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label for="in-motor" style="font-size:0.84rem; font-weight:600;">48 V Geared Hub Motor</label>
+              <select id="in-motor">
+                <option value="500">500 W Geared Hub</option>
+                <option value="750" selected>750 W High-Torque Geared Hub</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="kpi-grid">
+              <div class="kpi">
+                <div class="kpi-lbl">Climb &amp; Safety Status</div>
+                <div class="kpi-val" id="kpi-status">CLIMBS EASILY</div>
+                <div class="kpi-sub" id="kpi-status-sub">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Electrical Power &amp; Torque</div>
+                <div class="kpi-val" id="kpi-power">0 W</div>
+                <div class="kpi-sub" id="kpi-power-sub">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Haul Trips / Charge</div>
+                <div class="kpi-val" id="kpi-range">0 trips</div>
+                <div class="kpi-sub" id="kpi-range-sub">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Gas Avoided (SDG 13)</div>
+                <div class="kpi-val" id="kpi-co2">0 kg CO₂</div>
+                <div class="kpi-sub" id="kpi-co2-sub">—</div>
+              </div>
+            </div>
+
+            <div style="font-size:0.84rem; font-weight:700; margin-bottom:0.4rem;">
+              Electrical Power vs. Hill Slope % (Red Dashed = Short-Climb Peak Motor Budget)
+            </div>
+            <canvas id="chart-slope" class="sim-canvas" aria-label="Power vs slope chart"></canvas>
+
+            <div class="telem-bar">
+              <div>
+                <div style="font-size:0.72rem; font-weight:700; color:var(--muted);">OPEN TELEMETRY ($EFC,1 · MODELED ESTIMATE)</div>
+                <code id="telem-sample"></code>
+              </div>
+              <a href="https://open-alternative-energy.yamesai.workers.dev/#flasher" target="_blank" rel="noopener" class="btn btn-primary">⚡ 1-Click Flash Firmware ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="beginner-guide" class="card" aria-labelledby="beg-heading">
+        <h2 id="beg-heading" style="margin-top:0;">Illustrated Safety Posters &amp; Printable “Show This to the Shopkeeper” Cards</h2>
+        <div class="poster-grid">
+          <figure class="poster-card">
+            <a href="./images/farmcart-5-pieces-overview.jpg" target="_blank" rel="noopener">
+              <img src="./images/farmcart-5-pieces-overview.jpg" alt="48V Electric Farm Cart 5-piece cutaway overview" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>
+              <strong>Diagram A · 5 Main Pieces &amp; Swappable 48 V Battery</strong> — Shared with Open E-Bike Kit! <a href="./images/farmcart-5-pieces-overview.jpg" target="_blank" rel="noopener" class="no-print">Full Size ↗</a>
+            </figcaption>
+          </figure>
+          <figure class="poster-card">
+            <a href="./images/farmcart-step-by-step-guide.jpg" target="_blank" rel="noopener">
+              <img src="./images/farmcart-step-by-step-guide.jpg" alt="48V Electric Farm Cart 4-step safety guide: steel torque arm, unplugged battery wiring with 60V+ red fuse, dead-man squeeze lever, and empty wheel-off-ground test" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>
+              <strong>Diagram B · 4-Step Safe Assembly Sheet</strong> — Steel torque arms, unplugged wiring, dead-man lever, &amp; empty block test. <a href="./images/farmcart-step-by-step-guide.jpg" target="_blank" rel="noopener" class="no-print">Full Size ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group" role="group" aria-label="Filter shopping cards">
+            <button type="button" class="btn" data-skill-filter="all" aria-pressed="true">All Core Parts</button>
+            <button type="button" class="btn" data-skill-filter="easy" aria-pressed="false">🟢 Anyone Can Do</button>
+            <button type="button" class="btn" data-skill-filter="shop" aria-pressed="false">🟡 Local Shop Help</button>
+            <button type="button" class="btn" data-skill-filter="pro" aria-pressed="false">🔴 Qualified Review</button>
+          </div>
+          <button type="button" id="btn-print-cards" class="btn btn-primary">🖨️ Print / Save PDF Shop Cards</button>
+        </div>
+
+        <div id="shopkeeper-cards-host" class="shop-grid"></div>
+
+        <div class="photo-check-box no-print">
+          <strong>📸 30-Second Phone Photo Safety Check (Before Plugging In 48 V Battery!)</strong>
+          <p style="margin:0.35rem 0 0.65rem; font-size:0.86rem; color:var(--muted);">
+            Snap one clear overhead photo of your open controller &amp; fuse box, then copy this prompt into Gemini or send to a local technician before applying power:
+          </p>
+          <button type="button" id="btn-copy-photo-prompt" class="btn btn-primary">📋 Copy Phone Photo Safety Prompt</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>MIT License · OpenSourceAlternativeEnergy · Free open plans only (not certified)</span>
+      <span>
+        <a href="https://open-alternative-energy.yamesai.workers.dev/" target="_blank" rel="noopener">All Kits Hub</a> ·
+        <a href="https://github.com/yamesAI/open-electric-farm-cart-kit" target="_blank" rel="noopener">GitHub Repo ↗</a> ·
+        <a href="https://github.com/yamesAI/open-electric-farm-cart-kit/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 Firmware ↗</a>
+      </span>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

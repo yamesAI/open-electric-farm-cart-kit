@@ -1,0 +1,6 @@
+# Open 48 V Electric Farm & Permaculture Cart Kit (MIT Open-Source Plans)
+
+- Live Slope & Payload Simulator: https://open-electric-farm-cart-kit.yamesai.workers.dev/
+- Unified All-Kits Hub & 1-Click Firmware Flasher: https://open-alternative-energy.yamesai.workers.dev/
+- GitHub Repository: https://github.com/yamesAI/open-electric-farm-cart-kit
+- Official v1.0.0 Firmware Release (ESP32 & Pico 2): https://github.com/yamesAI/open-electric-farm-cart-kit/releases/tag/v1.0.0
