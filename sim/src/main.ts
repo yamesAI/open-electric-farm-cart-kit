@@ -13,6 +13,7 @@ import {
   renderCartShopCards,
   type SkillTier,
 } from './ui/beginnerGuide.ts';
+import { renderCartHillSvg } from './ui/liveVisual.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -151,6 +152,8 @@ function renderAll() {
   $<HTMLElement>('kpi-co2-sub').textContent = `~${res.petrolAvoidedLPerCharge.toFixed(1)} L gas avoided (est.)`;
 
   $<HTMLElement>('telem-sample').textContent = res.telemetryLine;
+  const svgHost = document.getElementById('live-cart-svg');
+  if (svgHost) svgHost.innerHTML = renderCartHillSvg(params, res);
   drawTorqueChart(res);
 }
 
