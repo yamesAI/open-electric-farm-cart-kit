@@ -1,11 +1,14 @@
 # Open 48 V Electric Farm & Permaculture Cart Kit (`open-electric-farm-cart-kit`)
 
 > **Free, MIT-licensed open-source plans** for converting a standard steel wheelbarrow or two-wheel garden cart into a high-torque **48 V electric hauling cart**—sharing the **exact same swappable 48 V battery, VESC controller, and \$5 ESP32/Pico 2 brain** as [`open-ebike-kit`](https://github.com/yamesAI/open-ebike-kit)!
-> **No physical kit is sold here.** Plans are uncertified open-source designs—read [`SAFETY.md`](SAFETY.md) first.
+> **No physical kit is sold here.** Plans are uncertified open-source designs—read [`SAFETY.md`](SAFETY.md) ([Español](SAFETY.es.md) · [Français](SAFETY.fr.md)) first.
 
 ### 👋 Complete Beginner? Start Here!
-- **[`START-HERE.md`](START-HERE.md)** — Zero-jargon build guide with illustrated posters, 🟢/🟡/🔴 skill badges, and phone photo safety check.
-- **[`SHOPPING-GUIDE.md`](SHOPPING-GUIDE.md)** — Printable *"Show This to the Shopkeeper"* cards grouped by real local stores.
+- **[`START-HERE.md`](START-HERE.md)** — Zero-jargon build guide with illustrated posters, 🟢/🟡/🔴 skill badges, 10-minute first win, phone photo safety check, and plain-English troubleshooting.
+- **[`SAFETY.md`](SAFETY.md)** ([Español](SAFETY.es.md) · [Français](SAFETY.fr.md)) — Mandatory mechanical, slope, and 48 V DC battery safety rules.
+- **[`SHOPPING-GUIDE.md`](SHOPPING-GUIDE.md)** — Printable trilingual (**EN / ES / FR**) *"Show This to the Shopkeeper"* cards grouped by real local stores (covering all 15 BOM items).
+- **[`BUILD-GUIDE.md`](BUILD-GUIDE.md)** ([Español](BUILD-GUIDE.es.md) · [Français](BUILD-GUIDE.fr.md)) — Technical wiring architecture, VESC Tool hill-hold settings, and firmware build guide.
+- **[`docs/COOP-WORKSHOP.md`](docs/COOP-WORKSHOP.md)** — 1-day community farm-cart build workshop schedule with a local bike shop and welder.
 - **Interactive Slope & Payload Simulator:** `https://open-electric-farm-cart-kit.yamesai.workers.dev/`
 - **1-Click Browser Firmware Flasher & Unified All-Kits Hub:** `https://open-alternative-energy.yamesai.workers.dev/`
 
@@ -31,6 +34,26 @@ Small permaculture farms, market gardens, orchards, and rural homesteads move **
 | **Speed Controller** | Unmodified VESC-class FOC controller (>= 60 V rated, UART, active regen brake) | Smooth zero-speed hill torque + active hill-hold brake |
 | **Open Safety Brain** | **ESP32** *or* **Raspberry Pi Pico 2 (RP2350)** (MIT C++11 firmware, 1-click browser flash) | Dead-man's grip, 6 km/h cap, 2.5 km/h reverse, watchdog, `$EFC,1` telemetry |
 | **Parking Safety** | Mechanical locking brake / wheel chock (mandatory for parked loads) | Electronic hill-hold only holds while powered ON |
+
+---
+
+## Repository Map
+
+| Path | What it is |
+|---|---|
+| [`START-HERE.md`](START-HERE.md) | **Complete beginner's guide** (plain English, tools, 10-min first win, photo safety check, troubleshooting) |
+| [`SHOPPING-GUIDE.md`](SHOPPING-GUIDE.md) | Printable **trilingual (EN / ES / FR)** *"Show This to the Shopkeeper"* local sourcing cards covering all 15 BOM items |
+| [`SAFETY.md`](SAFETY.md) | Mandatory slope, torque-arm, dead-man, and 48 V DC battery safety rules ([Español](SAFETY.es.md) · [Français](SAFETY.fr.md)) |
+| [`BUILD-GUIDE.md`](BUILD-GUIDE.md) | Technical power/control architecture, VESC Tool settings, and commissioning guide ([Español](BUILD-GUIDE.es.md) · [Français](BUILD-GUIDE.fr.md)) |
+| [`BOM.csv`](BOM.csv) | 15-item country-adaptable Bill of Materials with circularity columns (`repairability_note`, `salvage_source`, `eol_disposal`) |
+| [`docs/WIRING.md`](docs/WIRING.md) | Wiring diagram (Mermaid) and GPIO pinouts for ESP32 and Raspberry Pi Pico 2 |
+| [`docs/TELEMETRY.md`](docs/TELEMETRY.md) | `$EFC,1` serial telemetry frame format and `sdg-impact-v1` summary schema |
+| [`docs/SDG-IMPACT.md`](docs/SDG-IMPACT.md) | UN SDG impact methodology, assumptions, and honest verification caveats |
+| [`docs/COOP-WORKSHOP.md`](docs/COOP-WORKSHOP.md) | Guide for running a 1-day community farm-cart build workshop with a bike shop & welder |
+| [`firmware/`](firmware/) | Portable C++11 dead-man, hill-hold, and speed-cap firmware + PlatformIO native unit tests |
+| [`dashboard/`](dashboard/) | Python `$EFC,1` telemetry parser & SDG impact calculator (`pytest` tested) |
+| [`cad/`](cad/) | Parametric OpenSCAD handlebar shroud, battery cradle clamp (PETG/ASA), and 1:1 steel torque-arm tracing template |
+| [`sim/`](sim/) | Browser slope & payload physics simulator |
 
 ---
 
